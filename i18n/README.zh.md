@@ -2,7 +2,7 @@
 
 <p align="center"><sub>🌐 <a href="../README.md">English</a> · <a href="../i18n/README.en-GB.md">English (UK)</a> · <a href="../i18n/README.zh.md">简体中文</a> · <a href="../i18n/README.zh-TW.md">繁體中文</a> · <a href="../i18n/README.ja.md">日本語</a> · <a href="../i18n/README.ko.md">한국어</a> · <a href="../i18n/README.de.md">Deutsch</a> · <a href="../i18n/README.fr.md">Français</a> · <a href="../i18n/README.es.md">Español</a> · <a href="../i18n/README.es-419.md">Español (Latinoamérica)</a> · <a href="../i18n/README.pt-BR.md">Português (Brasil)</a> · <a href="../i18n/README.it.md">Italiano</a> · <a href="../i18n/README.nl.md">Nederlands</a> · <a href="../i18n/README.sv.md">Svenska</a> · <a href="../i18n/README.da.md">Dansk</a> · <a href="../i18n/README.no.md">Norsk</a> · <a href="../i18n/README.fi.md">Suomi</a> · <a href="../i18n/README.id.md">Bahasa Indonesia</a> · <a href="../i18n/README.th.md">ไทย</a> · <a href="../i18n/README.vi.md">Tiếng Việt</a></sub></p>
 
-<p align="center"><b>📣 MR Office 现已并入 <a href="https://github.com/dongmingyang2007/MRNote">MRNote</a>。</b><br>新仓库包含这些编辑器，以及 MRNote 工作区的前端：笔记本、画布、数据库、日历和 AI 面板；后续版本都在新仓库发布。→ <a href="https://github.com/dongmingyang2007/MRNote">github.com/dongmingyang2007/MRNote</a> · <a href="https://mr-note.com">mr-note.com</a></p>
+<p align="center"><b>📣 MR Office 现已并入 <a href="https://github.com/mrnote-ai/MRNote">MRNote</a>。</b><br>新仓库包含这些编辑器，以及 MRNote 工作区的前端：笔记本、画布、数据库、日历和 AI 面板；后续版本都在新仓库发布。→ <a href="https://github.com/mrnote-ai/MRNote">github.com/mrnote-ai/MRNote</a> · <a href="https://mr-note.com">mr-note.com</a></p>
 
 <p align="center"><b>MR Office 的开源编辑器，最贴近 Microsoft Office 的 AI 办公套件：在浏览器中处理文档、表格、演示文稿、PDF 和代码，还有 AI 与你一起编辑真实的 Word、Excel 和 PowerPoint 文件。</b></p>
 
