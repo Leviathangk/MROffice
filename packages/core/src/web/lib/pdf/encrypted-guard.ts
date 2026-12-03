@@ -22,7 +22,7 @@
  */
 
 import { PDFDocument } from "pdf-lib";
-import { pdfLibParseSpeed } from "@mrnote/core/web/lib/pdf/pdf-lib-pacing.ts";
+import { pdfLibParseSpeed } from "./pdf-lib-pacing";
 
 /** Thrown when a mutation path receives encrypted bytes. Matched by name so
  *  it survives minification and realm boundaries, like the password errors. */
@@ -86,4 +86,33 @@ export async function loadPdfForInspection(
     ignoreEncryption: true,
   });
   return doc.isEncrypted ? null : doc;
+}
+
+/**
+ * Load a document whose encrypted form must not be read at all: an encrypted
+ * document is refused with the typed error (as pdf-lib itself refuses one it
+ * is not told to ignore), everything else is loaded as `PDFDocument.load`
+ * loads it. For the reads that go on to match, copy or check what they find
+ * against a file about to be written: the same refusal as a mutation's.
+ */
+export const loadPdfRefusingEncrypted = loadPdfForMutation;
+
+/**
+ * Load a document's object graph for a STRUCTURE-ONLY read that an encrypted
+ * document still answers: numbers, names, references and dictionary keys are
+ * never encrypted (only strings and streams are), so a permissions-locked
+ * file still says which layer an annotation belongs to, where a line's ends
+ * are, or what a widget's role is. The caller reads nothing else from an
+ * encrypted document, and a document loaded here is NEVER saved: its streams
+ * may be ciphertext (see the note at the top).
+ */
+export async function loadPdfStructureOnly(
+  bytes: Uint8Array | ArrayBuffer,
+  options: Omit<LoadOptions, "ignoreEncryption"> = {},
+): Promise<PDFDocument> {
+  return PDFDocument.load(bytes, {
+    parseSpeed: pdfLibParseSpeed(),
+    ...options,
+    ignoreEncryption: true,
+  });
 }

@@ -5,8 +5,8 @@
  */
 import { useEffect, useRef, useState } from "react";
 
-import { DECK_PART_ROOM_NOT_SAVED_EVENT } from "@mrnote/core/web/lib/notebook-events.ts";
-import type { DeckPartRoomUnsaved, PageItem } from "@mrnote/core/web/lib/notebook-sdk.ts";
+import { DECK_PART_ROOM_NOT_SAVED_EVENT } from "../notebook-events";
+import type { DeckPartRoomUnsaved, PageItem } from "../notebook-sdk";
 
 /** While a room is listed, the page is read again this often: the entry leaves
  * when any later save of that room lands, and nothing tells this window. */
@@ -14,12 +14,18 @@ const READ_AGAIN_MS = 30_000;
 const NOTHING: readonly DeckPartRoomUnsaved[] = [];
 
 /**
- * The part rooms of a deck the server could not save for their members, as the
- * page says (INTERFACE-deck-parts). Follows every page this window holds, reads
- * the page when the room says one was refused, and keeps reading while any is
- * listed. A read that fails says nothing either way.
+ * The part rooms of a page held as parts -- a deck's, or a Word document's --
+ * that the server could not save for their members, as the page says
+ * (INTERFACE-deck-parts; services/deck_part_room_fold: a room whose editor
+ * left before its save landed is saved by the server, and a save the page
+ * refuses keeps the typing in the room, lists it in `deck_part_rooms_unsaved`
+ * and tells the page's room `deckPartRoomNotSaved`). One reading for every
+ * editor that holds such pages (PresentationWindow, the document's status bar).
+ * Follows every page this window holds, reads the page when the room says one
+ * was refused, and keeps reading while any is listed. A read that fails says
+ * nothing either way.
  */
-export function useDeckRoomsUnsaved(
+export function usePartRoomsUnsaved(
   pageId: string | null,
   held: readonly DeckPartRoomUnsaved[] | undefined,
   readPage: (pageId: string) => Promise<Pick<PageItem, "id" | "deck_part_rooms_unsaved">>,
